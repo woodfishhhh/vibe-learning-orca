@@ -1,0 +1,116 @@
+{
+  "manifestVersion": 2,
+  "id": "vibe-learning",
+  "name": "Vibe Learning",
+  "version": "1.0.0",
+  "description": "Ask anything and AI explains while drawing step-by-step diagrams. Local workbench with Orca Bot bidirectional sync. 边讲边画可视化学习工作台，支持多后端与 Orca Bot 双向数据互通。",
+  "author": {
+    "name": "woodfishhhh",
+    "url": "https://github.com/woodfishhhh"
+  },
+  "repository": "https://github.com/woodfishhhh/vibe-learning-orca",
+  "homepage": "https://github.com/woodfishhhh/vibe-learning-orca",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "vibe-learning",
+        "title": "Vibe Learning",
+        "icon": "lightbulb",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "vibe-learning.startServer",
+        "title": "Vibe Learning: Start Local Workbench"
+      },
+      {
+        "id": "vibe-learning.stopServer",
+        "title": "Vibe Learning: Stop Local Workbench"
+      },
+      {
+        "id": "vibe-learning.openWorkbench",
+        "title": "Vibe Learning: Open Workbench in Browser"
+      }
+    ],
+    "settings": [
+      {
+        "key": "backend",
+        "title": "AI CLI Backend",
+        "description": "CLI backend used by the local workbench (auto detects agy, claude, or codex).",
+        "type": "string",
+        "default": "auto",
+        "enum": [
+          "auto",
+          "agy",
+          "claude",
+          "codex"
+        ],
+        "enumLabels": [
+          "Auto (agy / claude / codex)",
+          "Antigravity (agy)",
+          "Claude Code (claude)",
+          "Codex (codex)"
+        ]
+      },
+      {
+        "key": "model",
+        "title": "Model Override",
+        "description": "Optional model name passed to the CLI (leave empty for backend default).",
+        "type": "string",
+        "default": "",
+        "placeholder": "gemini-4-hydrogen / opus"
+      },
+      {
+        "key": "effort",
+        "title": "Reasoning Effort",
+        "description": "Thinking effort level passed to the selected AI CLI.",
+        "type": "string",
+        "default": "high",
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "enumLabels": [
+          "Low",
+          "Medium",
+          "High"
+        ]
+      },
+      {
+        "key": "port",
+        "title": "Local Server Port",
+        "description": "Loopback port (127.0.0.1) for the Vibe Learning workbench.",
+        "type": "integer",
+        "default": 4178,
+        "minimum": 1024,
+        "maximum": 65535
+      },
+      {
+        "key": "dataDir",
+        "title": "Shared Data Directory",
+        "description": "Data directory shared with Orca Bot (defaults to ~/.vibe-learning).",
+        "type": "string",
+        "default": "",
+        "placeholder": "~/.vibe-learning"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ]
+}
